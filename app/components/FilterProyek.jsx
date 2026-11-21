@@ -1,114 +1,78 @@
 "use client";
 
 import { useState } from "react";
-import ProyekCard from "../components/ProyekCard";
+import ProyekCard from "@/components/ProyekCard";
+import { Button } from "@/components/ui/button";
 
-export default function FilterProyek({ proyek = [] }) {
+const daftarKategori = ["Semua", "HTML", "CSS", "Javascript", "Next.js"];
+
+export default function FilterProyek({ proyek }) {
   const [kategori, setKategori] = useState("Semua");
   const [kata, setKata] = useState("");
 
-  // Daftar kategori proyek
-  const daftarKategori = [
-    "Semua",
-    "HTML",
-    "CSS",
-    "CodePen",
-    "Responsive",
-    "JavaScript",
-  ];
-
-  // Style tombol kategori
-  const tombolBiasa =
-    "rounded-full border border-utama dark:border-sky-200 px-4 py-2 text-sm font-semibold text-utama dark:text-sky-200 hover:bg-aksen hover:text-white transition";
-
-  const tombolAktif =
-    "rounded-full border border-aksen bg-aksen px-4 py-2 text-sm font-semibold text-white";
-
-  // Mengubah kata pencarian menjadi huruf kecil
-  const kataKecil = kata.toLowerCase();
-
-  // Filter kategori dan pencarian
-  const hasil = proyek.filter((p) => {
-    const cocokKategori =
-      kategori === "Semua" ||
-      (p.kategori || []).some(
-        (k) => k.toLowerCase() === kategori.toLowerCase()
-      );
-
-    const cocokJudul = (p.judul || "")
-      .toLowerCase()
-      .includes(kataKecil);
-
-    const cocokDeskripsi = (p.deskripsi || "")
-      .toLowerCase()
-      .includes(kataKecil);
-
-    const cocokKata = cocokJudul || cocokDeskripsi;
-
+  const hasilFilter = proyek.filter((item) => {
+    const cocokKategori = kategori === "Semua" || item.kategori === kategori;
+    const cocokKata =
+      item.judul.toLowerCase().includes(kata.toLowerCase()) ||
+      item.deskripsi.toLowerCase().includes(kata.toLowerCase());
     return cocokKategori && cocokKata;
   });
 
   return (
-    <div>
+    <section className="mt-6">
       {/* Tombol Filter Kategori */}
-      <div className="mt-6 flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-2">
         {daftarKategori.map((k) => (
-          <button
+          <Button
             key={k}
-            type="button"
+            variant={kategori === k ? "default" : "outline"}
             onClick={() => setKategori(k)}
-            className={
-              kategori === k ? tombolAktif : tombolBiasa
-            }
           >
             {k}
-          </button>
+          </Button>
         ))}
       </div>
 
-      {/* Kolom Pencarian */}
+      {/* Input Pencarian */}
       <div className="mt-6">
+        <label htmlFor="cari-proyek" className="block text-sm font-semibold text-primary">
+          Cari proyek
+        </label>
         <input
+          id="cari-proyek"
           type="text"
-          placeholder="Cari proyek..."
           value={kata}
           onChange={(e) => setKata(e.target.value)}
-          className="w-full rounded-lg border border-gray-300 dark:border-gray-600 p-3 outline-none focus:ring-2 focus:ring-blue-400"
+          placeholder="Contoh: modul 1"
+          className="mt-2 w-full max-w-sm rounded-lg border border-input bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
         />
-
-        {/* Tombol Hapus Pencarian */}
-        {kata !== "" && (
-          <button
-            type="button"
-            onClick={() => setKata("")}
-            className="mt-2 text-sm font-semibold text-aksen dark:text-red-300 hover:underline"
-          >
-            Hapus pencarian
-          </button>
+        {kata && (
+          <div>
+            <Button
+              variant="link"
+              onClick={() => setKata("")}
+              className="mt-2 px-0 text-aksen"
+            >
+              Hapus pencarian
+            </Button>
+          </div>
         )}
       </div>
 
-      {/* Jumlah Proyek */}
-      <p className="mt-4 text-sm text-gray-600 dark:text-gray-400">
-        Menampilkan {hasil.length} dari {proyek.length} proyek
+      {/* Info Status Filter */}
+      <p className="mt-4 text-sm text-muted-foreground">
+        Menampilkan {hasilFilter.length} dari {proyek.length} proyek
+      </p>
+      <p className="mt-2 text-sm text-muted-foreground">
+        Kategori terpilih: {kategori}
       </p>
 
       {/* Daftar Kartu Proyek */}
-      <div className="mt-6 grid gap-6 md:grid-cols-3">
-        {hasil.map((item) => (
-          <ProyekCard
-            key={item.slug}
-            proyek={item}
-          />
+      <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {hasilFilter.map((item) => (
+          <ProyekCard key={item.id} proyek={item} />
         ))}
       </div>
-
-      {/* Jika Proyek Tidak Ditemukan */}
-      {hasil.length === 0 && (
-        <p className="mt-6 rounded-xl border border-dashed p-6 text-center text-gray-600 dark:text-gray-400">
-          Belum ada proyek yang cocok.
-        </p>
-      )}
-    </div>
+    </section>
   );
 }

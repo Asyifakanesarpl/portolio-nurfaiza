@@ -2,166 +2,113 @@
 
 import { useState } from "react";
 
-const kelasInput =
-  "mt-1 w-full rounded-lg border border-gray-300 bg-white p-2 text-gray-800 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100";
-
 export default function FormKontak() {
-  const [nama, setNama] = useState("");
-  const [email, setEmail] = useState("");
-  const [hp, setHp] = useState("");
-  const [keperluan, setKeperluan] = useState("");
-  const [pesan, setPesan] = useState("");
+  const [status, setStatus] = useState("");
 
-  const [error, setError] = useState({});
-  const [berhasil, setBerhasil] = useState(false);
-
-  function kirim(e) {
+  function handleSubmit(e) {
     e.preventDefault();
-    const errorBaru = {};
-
-    // Validasi Nama
-    if (nama.trim() === "") {
-      errorBaru.nama = "Nama wajib diisi.";
-    }
-
-    // Validasi Email
-    if (!email.includes("@")) {
-      errorBaru.email = "Email harus memuat tanda @, contoh nama@email.com.";
-    }
-
-    // Validasi Nomor HP
-    if (hp.length < 10) {
-      errorBaru.hp = "Nomor HP minimal 10 angka.";
-    }
-
-    // Validasi Keperluan
-    if (keperluan === "") {
-      errorBaru.keperluan = "Pilih salah satu keperluan.";
-    }
-
-    // Validasi Pesan
-    if (pesan.trim().length < 10) {
-      errorBaru.pesan = "Pesan minimal 10 karakter.";
-    }
-
-    setError(errorBaru);
-    setBerhasil(Object.keys(errorBaru).length === 0);
+    setStatus(
+      "Terima kasih! Formulir berhasil diisi. Pengiriman pesan otomatis belum diaktifkan."
+    );
   }
 
   return (
-    <form onSubmit={kirim} noValidate className="space-y-4">
-      {/* Input Nama */}
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-md dark:border-gray-700 dark:bg-slate-900"
+    >
       <div>
-        <label htmlFor="nama" className="block font-semibold text-gray-800 dark:text-gray-100">
+        <h2 className="text-2xl font-bold text-utama dark:text-white">
+          Hubungi Saya
+        </h2>
+        <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
+          Punya pertanyaan atau ingin bekerja sama? Isi formulir berikut.
+        </p>
+      </div>
+
+      <div>
+        <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
           Nama lengkap
         </label>
         <input
           type="text"
-          id="nama"
-          name="nama"
-          value={nama}
-          onChange={(e) => setNama(e.target.value)}
-          placeholder="Contoh: Budi Santoso"
-          className={kelasInput}
+          placeholder="Masukkan nama lengkap"
+          required
+          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         />
-        {error.nama && (
-          <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.nama}</p>
-        )}
       </div>
 
-      {/* Input Email */}
       <div>
-        <label htmlFor="email" className="block font-semibold text-gray-800 dark:text-gray-100">
+        <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
           Email
         </label>
         <input
           type="email"
-          id="email"
-          name="email"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
           placeholder="nama@email.com"
-          className={kelasInput}
+          required
+          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         />
-        {error.email && (
-          <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.email}</p>
-        )}
       </div>
 
-      {/* Input Nomor HP */}
       <div>
-        <label htmlFor="hp" className="block font-semibold text-gray-800 dark:text-gray-100">
+        <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
           Nomor HP
         </label>
         <input
-          type="text"
-          id="hp"
-          name="hp"
-          value={hp}
-          onChange={(e) => setHp(e.target.value)}
-          placeholder="081234567890"
-          className={kelasInput}
+          type="tel"
+          placeholder="Contoh: 081234567890"
+          required
+          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         />
-        {error.hp && (
-          <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.hp}</p>
-        )}
       </div>
 
-      {/* Select Keperluan */}
       <div>
-        <label htmlFor="keperluan" className="block font-semibold text-gray-800 dark:text-gray-100">
+        <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
           Keperluan
         </label>
         <select
-          id="keperluan"
-          name="keperluan"
-          value={keperluan}
-          onChange={(e) => setKeperluan(e.target.value)}
-          className={kelasInput}
+          required
+          defaultValue=""
+          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         >
-          <option value="">-- Pilih keperluan --</option>
-          <option value="bertanya">Bertanya</option>
-          <option value="kerja-sama">Kerja sama proyek</option>
-          <option value="lainnya">Lainnya</option>
+          <option value="" disabled>
+            Pilih keperluan
+          </option>
+          <option value="Pertanyaan">Pertanyaan</option>
+          <option value="Kerja sama">Kerja sama</option>
+          <option value="Proyek">Proyek</option>
+          <option value="Lainnya">Lainnya</option>
         </select>
-        {error.keperluan && (
-          <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.keperluan}</p>
-        )}
       </div>
 
-      {/* Textarea Pesan */}
       <div>
-        <label htmlFor="pesan" className="block font-semibold text-gray-800 dark:text-gray-100">
+        <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
           Pesan
         </label>
         <textarea
-          id="pesan"
-          name="pesan"
-          rows="4"
-          value={pesan}
-          onChange={(e) => setPesan(e.target.value)}
-          placeholder="Tulis pesan Anda di sini..."
-          className={kelasInput}
-        ></textarea>
-        {error.pesan && (
-          <p className="mt-1 text-sm text-aksen dark:text-red-300">{error.pesan}</p>
-        )}
+          rows="5"
+          placeholder="Tuliskan pesan kamu di sini..."
+          required
+          className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
+        />
       </div>
 
-      {/* Tombol Submit */}
       <button
         type="submit"
-        className="rounded-lg bg-aksen px-6 py-2 font-semibold text-white hover:opacity-90"
+        className="w-full rounded-lg bg-aksen px-5 py-3 font-semibold text-white transition hover:opacity-90"
       >
         Kirim Pesan
       </button>
 
-      {/* Pesan Berhasil */}
-      {berhasil && (
-        <p className="rounded-lg bg-green-100 p-3 text-green-800 dark:bg-green-900 dark:text-green-100">
-          Terima kasih, {nama}! Pesanmu sudah lolos pemeriksaan.
+      {status && (
+        <p className="rounded-lg bg-blue-50 p-3 text-sm text-blue-700 dark:bg-slate-800 dark:text-blue-300">
+          {status}
         </p>
       )}
+
+      <p className="text-center text-xs text-gray-500 dark:text-gray-400">
+        Formulir ini belum terhubung dengan layanan pengiriman pesan otomatis.
+      </p>
     </form>
   );
 }
