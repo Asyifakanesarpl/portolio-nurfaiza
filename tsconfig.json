@@ -29,6 +29,6 @@
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
     "**/*.mts"
-, "components/ui/button.jsx"  ],
+, "components/ui/button.jsx", "components/ui/input.jsx"  ],
   "exclude": ["node_modules"]
 }

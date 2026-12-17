@@ -34,6 +34,7 @@ export default function Navbar() {
     { name: "Keahlian", href: "/keahlian" },
     { name: "Proyek", href: "/proyek" },
     { name: "Kontak", href: "/kontak" },
+    { name: "Buku Tamu", href: "/buku-tamu" },
   ];
 
   return (

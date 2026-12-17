@@ -19,10 +19,10 @@ export default function FormKontak() {
     >
       <div>
         <h2 className="text-2xl font-bold text-utama dark:text-white">
-          Hubungi Saya
+          Buku Tamu
         </h2>
         <p className="mt-2 text-sm text-gray-600 dark:text-gray-300">
-          Punya pertanyaan atau ingin bekerja sama? Isi formulir berikut.
+          Tinggalkan kesan atau sapaan.Pesanmu langsung tampil di bawah.
         </p>
       </div>
 
@@ -32,7 +32,7 @@ export default function FormKontak() {
         </label>
         <input
           type="text"
-          placeholder="Masukkan nama lengkap"
+          placeholder="Contoh: Budi Santoso"
           required
           className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         />
@@ -40,11 +40,11 @@ export default function FormKontak() {
 
       <div>
         <label className="mb-2 block font-medium text-gray-700 dark:text-gray-200">
-          Email
+          Pesan
         </label>
         <input
-          type="email"
-          placeholder="nama@email.com"
+          type="text"
+          placeholder="Tuliskan kesan atau sapaanmu"
           required
           className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-aksen focus:ring-2 focus:ring-aksen/20 dark:border-gray-600 dark:bg-slate-800 dark:text-white"
         />

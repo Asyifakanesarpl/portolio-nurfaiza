@@ -30,4 +30,4 @@ export default function ProyekCard({ proyek }) {
       </Card>
     </Link>
   );
-}
+}  
